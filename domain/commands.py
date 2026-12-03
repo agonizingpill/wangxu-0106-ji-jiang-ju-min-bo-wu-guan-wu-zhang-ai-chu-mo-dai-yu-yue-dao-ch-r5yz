@@ -1,5 +1,5 @@
 """Route museum desk commands to standard-library transactional domain handlers."""
-from domain import attribution, kit_ledger, redemption_model, reminder_release, visits
+from domain import attribution, kit_ledger, redemption_model, reminder_release, targeting, visits
 from domain.input import code
 
 ANY=("admin","operator","viewer")
@@ -33,9 +33,15 @@ OPERATIONS={
     "delayed-receipts":wrap(attribution.delayed_receipts,STAFF),"freeze-reminders":wrap(reminder_release.freeze,STAFF),
     "release-reminders":wrap(reminder_release.release,ADMIN),"reminder-sheet":wrap(reminder_release.sheet,STAFF),
     "reminder-summary":wrap(reminder_release.summaries,ANY),"reminder-suppressions":wrap(reminder_release.suppressed_reasons,STAFF),
+    "build-target-campaign":wrap(targeting.build_campaign,STAFF),
+    "stop-target-reminder":wrap(targeting.stop_reminder,STAFF),
+    "evaluate-target-campaign":wrap(targeting.evaluate_campaign,STAFF),
+    "target-campaign-plan":(targeting.read_plan,ANY),
+    "target-uplift-evidence":wrap(targeting.evidence_report,ANY),
 }
 NO_REPLAY=frozenset({
     "kit-inventory","active-hold","reconcile-inventory","entitlement-card","window-bookings","pickup-preflight",
     "attribution-summary","bag-timeline","maturity-report","validate-forecast","score-forecast","forecast-coverage",
     "capacity-options","delayed-receipts","reminder-sheet","reminder-summary","reminder-suppressions",
+    "target-campaign-plan","target-uplift-evidence",
 })

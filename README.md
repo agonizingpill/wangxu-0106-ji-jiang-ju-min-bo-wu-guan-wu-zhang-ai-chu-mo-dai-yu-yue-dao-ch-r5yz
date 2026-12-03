@@ -29,4 +29,4 @@ docker compose up -d --build --wait
 
 通过 `POST /session` 使用 `role`、`password` 获取令牌。演示分别为 `admin-demo`、`operator-demo`、`viewer-demo`。 `POST /commands/<command>` 执行业务， `/health` 查健康。 `python3 -m app commands --role admin` 列出可用操作。
 
-Python 3.11.2 标准库与 SQLite 记实体状态、锁与事务。阅读 [实际到场归因](docs/tactile-attribution.md)、[分布与扩容](docs/redemption-math.md)、[提醒凭据](docs/entitlement-flow.md)。MIT License。
+Python 3.11.2 标准库与 SQLite 记实体状态、锁与事务。阅读 [实际到场归因](docs/tactile-attribution.md)、[分布与扩容](docs/redemption-math.md)、[提醒凭据](docs/entitlement-flow.md)、[定向提醒增益](docs/targeted-reminders.md)。MIT License。
